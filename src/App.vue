@@ -1,6 +1,6 @@
 <template>
   <div class="app">
-    <Tweet />
+    <Tweet v-for="tweet in tweets" :key="tweet.timestamp" :tweet="tweet" />
   </div>
 </template>
 
@@ -99,7 +99,6 @@ export default {
 
   .tweet {
     margin: 0 auto;
-    min-width: 480px;
     max-width: 640px;
     min-height: 80px;
     padding: 10px;
@@ -110,12 +109,15 @@ export default {
   }
 
   .body {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     width: 100%;
   }
 
   .top {
+    flex-wrap: wrap;
+    text-align: left;
     display: flex;
     line-height: 1.4rem;
   }
@@ -166,7 +168,7 @@ export default {
 
   .actions {
     padding: 5px 5px;
-    width: 360px;
+    max-width: 360px;
     display: flex;
     justify-content: space-between;
     color: #536471;
